@@ -1,0 +1,9 @@
+menuentry "Alpine Linux (lts)" --class alpine --class gnu-linux {
+    insmod part_gpt
+    insmod part_msdos
+    insmod ext2
+
+    search --no-floppy --fs-uuid --set=root UUID-DELLA-PARTIZIONE-ALPINE
+    linux /boot/vmlinuz-lts root=UUID=UUID-DELLA-PARTIZIONE-ALPINE rootfstype=ext4 modules=sd-mod,usb-storage,ext4 quiet
+    initrd /boot/initramfs-lts
+}
